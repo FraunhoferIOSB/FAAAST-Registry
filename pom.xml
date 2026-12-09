@@ -54,7 +54,7 @@
         <assertj.version>3.27.7</assertj.version>
         <checkstyle.version>14.5.0</checkstyle.version>
         <eclipse.jdt.version>4.40</eclipse.jdt.version>
-        <faaast.service.version>1.4.0-SNAPSHOT</faaast.service.version>
+        <faaast.service.version>2.0.0</faaast.service.version>
         <glassfish.jaxb-runtime>4.0.9</glassfish.jaxb-runtime>
         <h2.version>2.5.252</h2.version>
         <hibernate.version>7.4.17.Final</hibernate.version>
