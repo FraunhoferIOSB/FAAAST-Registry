@@ -26,7 +26,7 @@ You can find a detailed documentation :blue_book: [here](https://faaast-registry
 [Download latest RELEASE version (2.0.0)](https://repo1.maven.org/maven2/de/fraunhofer/iosb/ilt/faaast/registry/service/2.0.0/service-2.0.0.jar)<!--end:download-release-->
 
 <!--start:download-snapshot-->
-<!--end:download-snapshot-->
+[Download latest SNAPSHOT version (2.1.0-SNAPSHOT)](https://purl.archive.org/faaast/registry/snapshot/latest)<!--end:download-snapshot-->
 
 ### As Maven Dependency
 
