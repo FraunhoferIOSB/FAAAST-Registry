@@ -86,9 +86,6 @@ public class QueryEvaluator {
         STR_CAST
     }
 
-    /**
-     * @param suffix e.g., ".name", "Sub.Path#value"
-     */
     private record Condition(String suffix, ComparisonOperator operator, List<Object> rightVals) {
         private Condition(String suffix, ComparisonOperator operator, List<Object> rightVals) {
             this.suffix = suffix;
@@ -103,9 +100,6 @@ public class QueryEvaluator {
 
     private record IndexSelection(boolean selectAll, Integer index, String remainingSuffix) {}
 
-    /**
-     * @param argumentProvider provides arguments for this operator
-     */
     private record OperationSpec<T>(ComparisonOperator operator, Supplier<List<T>> argumentProvider) {}
 
     /**

@@ -2,17 +2,17 @@
 
 ## Prerequisites
 
--   Java 17+
+-   Java 21+
 
 ## Usage
 
 ### From precompiled JAR
 
 <!--start:download-release-->
-{download}`Latest RELEASE version (1.1.0) <https://repo1.maven.org/maven2/de/fraunhofer/iosb/ilt/faaast/registry/service/1.1.0/service-1.1.0.jar>`<!--end:download-release-->
+{download}`Latest RELEASE version (2.0.0) <https://repo1.maven.org/maven2/de/fraunhofer/iosb/ilt/faaast/registry/service/2.0.0/service-2.0.0.jar>`<!--end:download-release-->
 
 <!--start:download-snapshot-->
-{download}`Latest SNAPSHOT version (1.2.0-SNAPSHOT) <https://purl.archive.org/faaast/registry/snapshot/latest>`<!--end:download-snapshot-->
+{download}`Latest SNAPSHOT version (2.1.0-SNAPSHOT) <https://purl.archive.org/faaast/registry/snapshot/latest>`<!--end:download-snapshot-->
 
 ### As Maven Dependency
 
@@ -20,14 +20,14 @@
 <dependency>
 	<groupId>de.fraunhofer.iosb.ilt.faaast.registry</groupId>
 	<artifactId>service</artifactId>
-	<version>1.1.0</version>
+	<version>2.0.0</version>
 </dependency>
 ```
 
 ### As Gradle Dependency
 
 ```text
-implementation 'de.fraunhofer.iosb.ilt.faaast.registry:service:1.1.0'
+implementation 'de.fraunhofer.iosb.ilt.faaast.registry:service:2.0.0'
 ```
 
 ### As Docker Process
@@ -35,7 +35,7 @@ implementation 'de.fraunhofer.iosb.ilt.faaast.registry:service:1.1.0'
 FA³ST docker images are hosted on <https://hub.docker.com/u/fraunhoferiosb>
 
 ```sh
-docker run fraunhoferiosb/faaast-registry:1.1.0
+docker run fraunhoferiosb/faaast-registry:2.0.0
 ```
 
 ### As Kubernetes Deployment (Helm Chart)
@@ -48,7 +48,7 @@ In your parent chart, add FA³ST Registry:
 
 ```yml
 - name: faaast-registry
-  version: 1.1.0
+  version: 2.0.0
   repository: "https://fraunhoferiosb.github.io/helm-charts/"
 ```
 
