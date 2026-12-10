@@ -14,15 +14,14 @@
  */
 package de.fraunhofer.iosb.ilt.faaast.registry.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.fraunhofer.iosb.ilt.faaast.registry.core.query.json.LogicalExpression;
 import de.fraunhofer.iosb.ilt.faaast.registry.service.helper.FormulaEvaluator;
 import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 
 public class FormulaEvaluatorTest {
@@ -92,7 +91,7 @@ public class FormulaEvaluatorTest {
             """;
 
     @Test
-    void testFormula_withMatchingClaims() throws JsonProcessingException {
+    void testFormula_withMatchingClaims() {
         LogicalExpression formula = MAPPER.readValue(
                 ACL_JSON, new TypeReference<>() {});
         Map<String, Object> ctx = new HashMap<>();
@@ -103,7 +102,7 @@ public class FormulaEvaluatorTest {
 
 
     @Test
-    void testFormula_withNonMatchingClaims() throws JsonProcessingException {
+    void testFormula_withNonMatchingClaims() {
         LogicalExpression formula = MAPPER.readValue(
                 ACL_JSON, new TypeReference<>() {});
         Map<String, Object> ctx = new HashMap<>();
@@ -114,7 +113,7 @@ public class FormulaEvaluatorTest {
 
 
     @Test
-    public void testFormula_withMissingClaims() throws JsonProcessingException {
+    public void testFormula_withMissingClaims() {
         LogicalExpression formula = MAPPER.readValue(
                 ACL_JSON, new TypeReference<>() {});
         Map<String, Object> ctx = new HashMap<>();

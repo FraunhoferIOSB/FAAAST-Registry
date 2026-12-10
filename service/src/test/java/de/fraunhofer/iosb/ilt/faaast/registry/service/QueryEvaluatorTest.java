@@ -14,9 +14,6 @@
  */
 package de.fraunhofer.iosb.ilt.faaast.registry.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.fraunhofer.iosb.ilt.faaast.registry.core.query.QueryEvaluator;
 import de.fraunhofer.iosb.ilt.faaast.registry.core.query.json.Query;
 import java.util.List;
@@ -35,6 +32,8 @@ import org.eclipse.digitaltwin.aas4j.v3.model.impl.DefaultSpecificAssetId;
 import org.eclipse.digitaltwin.aas4j.v3.model.impl.DefaultSubmodelDescriptor;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 
 public class QueryEvaluatorTest {
@@ -43,7 +42,7 @@ public class QueryEvaluatorTest {
     private final QueryEvaluator evaluator = new QueryEvaluator();
 
     @Test
-    void testAasWithMatchingIdShort() throws JsonProcessingException {
+    void testAasWithMatchingIdShort() {
         String json = """
                 {
                   "$condition": {
@@ -62,7 +61,7 @@ public class QueryEvaluatorTest {
     }
 
 
-    private void assertAasTrue(String json) throws JsonProcessingException {
+    private void assertAasTrue(String json) {
         Query query = MAPPER.readValue(
                 json, new TypeReference<>() {});
         AssetAdministrationShellDescriptor aas = getAas();
@@ -71,7 +70,7 @@ public class QueryEvaluatorTest {
 
 
     @Test
-    void testAasEqWithNotMatchingIdShort() throws JsonProcessingException {
+    void testAasEqWithNotMatchingIdShort() {
         String json = """
                 {
                   "$condition": {
@@ -90,7 +89,7 @@ public class QueryEvaluatorTest {
     }
 
 
-    private void assertAasFalse(String json) throws JsonProcessingException {
+    private void assertAasFalse(String json) {
         Query query = MAPPER.readValue(
                 json, new TypeReference<>() {});
         AssetAdministrationShellDescriptor aas = getAas();
@@ -99,7 +98,7 @@ public class QueryEvaluatorTest {
 
 
     @Test
-    void testAasWithMatchingId() throws JsonProcessingException {
+    void testAasWithMatchingId() {
         String json = """
                 {
                   "$condition": {
@@ -119,7 +118,7 @@ public class QueryEvaluatorTest {
 
 
     @Test
-    public void testAasWithNotMatchingId() throws JsonProcessingException {
+    public void testAasWithNotMatchingId() {
         String json = """
                 {
                   "$condition": {
@@ -139,7 +138,7 @@ public class QueryEvaluatorTest {
 
 
     @Test
-    void testSubmodelWithMatchingIdShort() throws JsonProcessingException {
+    void testSubmodelWithMatchingIdShort() {
         String json = """
                 {
                   "$condition": {
@@ -162,7 +161,7 @@ public class QueryEvaluatorTest {
 
 
     @Test
-    void testSubmodelWithNotMatchingIdShort() throws JsonProcessingException {
+    void testSubmodelWithNotMatchingIdShort() {
         String json = """
                 {
                   "$condition": {
@@ -185,7 +184,7 @@ public class QueryEvaluatorTest {
 
 
     @Test
-    void testSubmodelWithMatchingId() throws JsonProcessingException {
+    void testSubmodelWithMatchingId() {
         String json = """
                 {
                   "$condition": {
@@ -208,7 +207,7 @@ public class QueryEvaluatorTest {
 
 
     @Test
-    void testSubmodelWithNotMatchingId() throws JsonProcessingException {
+    void testSubmodelWithNotMatchingId() {
         String json = """
                 {
                   "$condition": {
@@ -231,7 +230,7 @@ public class QueryEvaluatorTest {
 
 
     @Test
-    void testOrMatchWithSpecificAssetIds() throws JsonProcessingException {
+    void testOrMatchWithSpecificAssetIds() {
         String json = """
                 {
                   "$condition": {

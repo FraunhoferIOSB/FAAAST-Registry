@@ -1,10 +1,14 @@
 # Release Notes
 <!--start:changelog-header-->
-## 1.2.0-SNAPSHOT (current development version)<!--end:changelog-header-->
+## 2.1.0-SNAPSHOT (current development version)<!--end:changelog-header-->
+## 2.0.0
 
 **New Features & Major Changes**
+- General
+	- Now requires Java 21+
+	- Update to version 3.1 of AAS specification
 - HTTP
-	- Add discovery API (v3.0.1)
+	- Add discovery API (v3.1)
 	- Ignore trailing slashes in URLs
 	- Support Async Bulk APIs
 

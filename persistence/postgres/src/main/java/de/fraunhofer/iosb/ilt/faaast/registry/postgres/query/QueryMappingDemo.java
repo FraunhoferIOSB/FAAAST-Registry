@@ -14,8 +14,8 @@
  */
 package de.fraunhofer.iosb.ilt.faaast.registry.postgres.query;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.fraunhofer.iosb.ilt.faaast.registry.core.query.json.Query;
+import tools.jackson.databind.ObjectMapper;
 
 
 /**

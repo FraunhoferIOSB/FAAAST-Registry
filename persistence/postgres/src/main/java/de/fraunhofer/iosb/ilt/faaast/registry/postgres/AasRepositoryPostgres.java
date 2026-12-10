@@ -159,7 +159,7 @@ public class AasRepositoryPostgres extends AbstractAasRepository {
 
 
     @Override
-    public AssetAdministrationShellDescriptor update(String aasId, AssetAdministrationShellDescriptor descriptor) throws ResourceNotFoundException {
+    public AssetAdministrationShellDescriptor update(String aasId, AssetAdministrationShellDescriptor descriptor) {
         AssetAdministrationShellDescriptor retval;
         if (!transactions.isEmpty()) {
             retval = doUpdate(aasId, descriptor);
@@ -498,7 +498,7 @@ public class AasRepositoryPostgres extends AbstractAasRepository {
     }
 
 
-    private AssetAdministrationShellDescriptor doUpdate(String aasId, AssetAdministrationShellDescriptor descriptor) throws ResourceNotFoundException {
+    private AssetAdministrationShellDescriptor doUpdate(String aasId, AssetAdministrationShellDescriptor descriptor) {
         try {
             ensureAasId(aasId);
             ensureDescriptorId(descriptor);
@@ -588,5 +588,119 @@ public class AasRepositoryPostgres extends AbstractAasRepository {
         catch (DeserializationException ex) {
             throw new IllegalArgumentException(ex);
         }
+    }
+
+
+    private SubmodelDescriptor doUpdateSubmodel(String aasId, String submodelId, SubmodelDescriptor descriptor) {
+        try {
+            // TODO: not yet tested
+            ensureAasId(aasId);
+            ensureSubmodelId(submodelId);
+            ensureDescriptorId(descriptor);
+            AssetAdministrationShellDescriptorEntity aas = fetchAASEntity(aasId);
+            Ensure.requireNonNull(aas, buildAASNotFoundException(aasId));
+            // since AAS version 3.1, PUT can also create the considered resource, not only replace it
+            // when the Submodel is created, the descriptor is returned, if it's updated, null is returned.
+
+            SubmodelDescriptorEntity oldSubmodel = fetchSubmodelEntity(aasId, submodelId);
+            boolean created = oldSubmodel == null;
+
+            //Optional<SubmodelDescriptor> oldSubmodel = getSubmodelInternal(aas.getSubmodelDescriptors(), submodelId);
+            //boolean created = oldSubmodel.isEmpty();
+            //if (oldSubmodel.isPresent()) {
+            if (oldSubmodel != null) {
+                aas.getSubmodelDescriptors().removeIf(x -> x.getId().equals(submodelId));
+                if (!submodelId.equals(descriptor.getId())) {
+                    entityManager.remove(oldSubmodel);
+                }
+            }
+            SubmodelDescriptorEntity submodel = ModelTransformationHelper.convertSubmodel(descriptor);
+            aas.getSubmodelDescriptors().removeIf(x -> x.getId().equals(submodel.getId()));
+            aas.getSubmodelDescriptors().add(submodel);
+
+            entityManager.merge(aas);
+            SubmodelDescriptorEntity retval = fetchSubmodelEntity(aasId, submodel.getId());
+
+            //SubmodelDescriptorEntity retval = getSubmodelInternal(entityManager.merge(aas).getSubmodelDescriptors(), submodel.getId());
+            if ((retval != null) && created) {
+                return ModelTransformationHelper.convertSubmodel(submodel);
+            }
+            else {
+                return null;
+            }
+        }
+        catch (Exception ex) {
+            throw new IllegalArgumentException(ex);
+        }
+    }
+
+
+    private SubmodelDescriptor doUpdateSubmodel(String submodelId, SubmodelDescriptor descriptor) {
+        try {
+            // TODO: not yet tested
+            ensureSubmodelId(submodelId);
+            ensureDescriptorId(descriptor);
+            SubmodelDescriptorEntityStandalone submodel = fetchSubmodelEntityStandalone(submodelId);
+            // since AAS version 3.1, PUT can also create the considered resource, not only replace it
+            // when the Submodel is created, the descriptor is returned, if it's updated, null is returned.
+            boolean update = false;
+            if (submodel != null) {
+                entityManager.remove(submodel);
+                update = true;
+            }
+            submodel = ModelTransformationHelper.convertSubmodelStandalone(descriptor);
+            SubmodelDescriptor retval = ModelTransformationHelper.convertSubmodel(entityManager.merge(submodel));
+            if (update) {
+                return null;
+            }
+            return retval;
+        }
+        catch (Exception ex) {
+            throw new IllegalArgumentException(ex);
+        }
+    }
+
+
+    @Override
+    public SubmodelDescriptor updateSubmodel(String submodelId, SubmodelDescriptor descriptor) {
+        SubmodelDescriptor retval;
+        if (!transactions.isEmpty()) {
+            retval = doUpdateSubmodel(submodelId, descriptor);
+        }
+        else {
+            // use internal transaction
+            int nr = startTransaction();
+            try {
+                retval = doUpdateSubmodel(submodelId, descriptor);
+                commitTransaction(nr);
+            }
+            catch (Exception ex) {
+                rollbackTransaction(nr);
+                throw ex;
+            }
+        }
+        return retval;
+    }
+
+
+    @Override
+    public SubmodelDescriptor updateSubmodel(String aasId, String submodelId, SubmodelDescriptor descriptor) throws ResourceNotFoundException {
+        SubmodelDescriptor retval;
+        if (!transactions.isEmpty()) {
+            retval = doUpdateSubmodel(aasId, submodelId, descriptor);
+        }
+        else {
+            // use internal transaction
+            int nr = startTransaction();
+            try {
+                retval = doUpdateSubmodel(aasId, submodelId, descriptor);
+                commitTransaction(nr);
+            }
+            catch (Exception ex) {
+                rollbackTransaction(nr);
+                throw ex;
+            }
+        }
+        return retval;
     }
 }

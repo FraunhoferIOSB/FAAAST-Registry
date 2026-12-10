@@ -261,7 +261,7 @@ public class ModelTransformationHelper {
             builder.semanticId(jsonDeserializer.read(submodel.getSemanticId(), Reference.class));
         }
         if ((submodel.getSupplementalSemanticId() != null) && (!submodel.getSupplementalSemanticId().isEmpty())) {
-            builder.supplementalSemanticId(jsonDeserializer.readList(submodel.getSupplementalSemanticId(), Reference.class));
+            builder.supplementalSemanticIds(jsonDeserializer.readList(submodel.getSupplementalSemanticId(), Reference.class));
         }
     }
 
@@ -276,7 +276,7 @@ public class ModelTransformationHelper {
                 .displayName(jsonSerializer.write(submodel.getDisplayName()))
                 .extensions(jsonSerializer.write(submodel.getExtensions()))
                 .semanticId(jsonSerializer.write(submodel.getSemanticId()))
-                .supplementalSemanticId(jsonSerializer.write(submodel.getSupplementalSemanticId()));
+                .supplementalSemanticId(jsonSerializer.write(submodel.getSupplementalSemanticIds()));
     }
 
 }

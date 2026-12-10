@@ -14,10 +14,6 @@
  */
 package de.fraunhofer.iosb.ilt.faaast.registry.service.config;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import de.fraunhofer.iosb.ilt.faaast.registry.service.helper.AclFilter;
 import de.fraunhofer.iosb.ilt.faaast.service.util.EncodingHelper;
 import de.fraunhofer.iosb.ilt.faaast.service.util.SslHelper;
@@ -55,6 +51,9 @@ import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 
 /**
@@ -141,7 +140,7 @@ public class SecurityConfig {
                     LOGGER.info("decode: error decoding token", ex);
                     throw ex;
                 }
-                catch (JsonProcessingException ex) {
+                catch (JacksonException ex) {
                     throw new JwtException(ex.getMessage());
                 }
             }
@@ -200,12 +199,14 @@ public class SecurityConfig {
                 if (json == null) {
                     return null;
                 }
-                JsonObject obj = JsonParser.parseString(json).getAsJsonObject();
-                return obj.get("access_token").getAsString();
+                ObjectNode obj = new ObjectMapper().readTree(json).asObject();
+                return obj.get("access_token").asString();
+                //JsonObject obj = JsonParser.parseString(json).getAsJsonObject();
+                //return obj.get("access_token").getAsString();
             }
 
 
-            private Jwt decodeToken(String token) throws JwtException, JsonProcessingException {
+            private Jwt decodeToken(String token) throws JwtException {
                 LOGGER.debug("token: {}", token);
                 String[] chunks = token.split("\\.");
                 String header = EncodingHelper.base64UrlDecode(chunks[0]);

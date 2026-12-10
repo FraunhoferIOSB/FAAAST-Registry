@@ -185,9 +185,6 @@ public class QueryEvaluator {
         return false;
     }
 
-    /**
-     * @param argumentProvider provides arguments for this operator
-     */
     private record OperationSpec<T>(ComparisonOperator operator, Supplier<List<T>> argumentProvider) {}
 
     private boolean evaluateBinaryComparison(List<Value> args, Descriptor descriptor, ComparisonOperator operator) {
@@ -226,14 +223,8 @@ public class QueryEvaluator {
         return false;
     }
 
-    /**
-     * @param predicate checks if a value kind applies
-     */
     private record ValueKindCheck(ValueKind kind, Predicate<Value> predicate) {}
 
-    /**
-     * @param predicate checks if a string value kind applies
-     */
     private record StringValueKindCheck(StringValueKind kind, Predicate<StringValue> predicate) {}
 
     /**
@@ -321,9 +312,6 @@ public class QueryEvaluator {
         return parseDoubleOrNull(String.valueOf(o));
     }
 
-    /**
-     * @param suffix e.g., ".name", "Sub.Path#value"
-     */
     private record Condition(String suffix, ComparisonOperator operator, List<Object> rightVals) {
         private Condition(String suffix, ComparisonOperator operator, List<Object> rightVals) {
             this.suffix = suffix;
@@ -801,9 +789,6 @@ public class QueryEvaluator {
         return in != null ? in : Collections.emptyList();
     }
 
-    /**
-     * @param remainingSuffix remaining suffix (e.g., ".name")
-     */
     private record IndexSelection(boolean selectAll, Integer index, String remainingSuffix) {}
 
     private static List<String> extractKeyAttributeValues(List<Key> selectedItems, IndexSelection selector) {
